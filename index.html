@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopEasy – Makeup & Groceries</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f5f5f5;
+}
+header{
+  background:#e91e63;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+nav{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  padding:10px;
+  background:white;
+  flex-wrap:wrap;
+}
+nav button{
+  background:#e91e63;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:5px;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  padding:15px;
+}
+.product{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.product img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:8px;
+}
+button{cursor:pointer}
+.cart,.login,.order{
+  background:white;
+  margin:15px;
+  padding:15px;
+  border-radius:10px;
+}
+.hidden{display:none}
+footer{
+  text-align:center;
+  padding:10px;
+  background:#222;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ShopEasy</h1>
+  <p>Makeup & Grocery Online Store</p>
+</header>
+
+<nav>
+  <button onclick="showLogin()">Login / Signup</button>
+  <button onclick="filter('all')">All</button>
+  <button onclick="filter('makeup')">Makeup</button>
+  <button onclick="filter('grocery')">Grocery</button>
+</nav>
+
+<!-- LOGIN -->
+<div class="login hidden" id="loginBox">
+  <h3>Login / Signup</h3>
+  <input placeholder="Email"><br><br>
+  <input type="password" placeholder="Password"><br><br>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products"></section>
+
+<!-- CART -->
+<div class="cart">
+  <h3>🛒 Cart</h3>
+  <ul id="cart"></ul>
+  <b>Total: ₹<span id="total">0</span></b>
+</div>
+
+<!-- PAYMENT -->
+<div class="order">
+  <h3>Payment</h3>
+  <select>
+    <option>Online Payment (UPI)</option>
+    <option>Cash on Delivery</option>
+  </select><br><br>
+  <button onclick="order()">Place Order</button>
+</div>
+
+<footer>
+  © 2025 ShopEasy – Meesho Style Sample Website
+</footer>
+
+<script>
+const productsData=[
+ {
+  name:'Lipstick',
+  price:499,
+  cat:'makeup',
+  img:'https://images.unsplash.com/photo-1585386959984-a41552262a68'
+ },
+ {
+  name:'Foundation',
+  price:899,
+  cat:'makeup',
+  img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be'
+ },
+ {
+  name:'Kajal',
+  price:299,
+  cat:'makeup',
+  img:'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd'
+ },
+ {
+  name:'Face Cream',
+  price:699,
+  cat:'makeup',
+  img:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19'
+ },
+ {
+  name:'Rice',
+  price:350,
+  cat:'grocery',
+  img:'https://images.unsplash.com/photo-1604908177522-402d1b63b63b'
+ },
+ {
+  name:'Oil',
+  price:520,
+  cat:'grocery',
+  img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db'
+ },
+ {
+  name:'Sugar',
+  price:90,
+  cat:'grocery',
+  img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924'
+ },
+ {
+  name:'Dal',
+  price:160,
+  cat:'grocery',
+  img:'https://images.unsplash.com/photo-1626078292652-0b0f4c6e06de'
+ }
+];
+
+let total=0;
+const productBox=document.getElementById('products');
+const cart=document.getElementById('cart');
+
+function render(list){
+ productBox.innerHTML='';
+ list.forEach(p=>{
+  productBox.innerHTML+=`
+   <div class="product">
+    <img src="${p.img}" alt="${p.name}">
+    <h4>${p.name}</h4>
+    <p>₹${p.price}</p>
+    ⭐⭐⭐⭐☆
+    <br><br>
+    <button onclick="add('${p.name}',${p.price})">Add Cart</button>
+    <button onclick="wish('${p.name}')">❤️</button>
+   </div>`;
+ });
+}
+
+render(productsData);
+
+function filter(c){
+ if(c==='all') render(productsData);
+ else render(productsData.filter(p=>p.cat===c));
+}
+
+function add(name,price){
+ total+=price;
+ document.getElementById('total').innerText=total;
+ cart.innerHTML+=`<li>${name} - ₹${price}</li>`;
+}
+
+function wish(name){
+ alert(name+' added to wishlist ❤️');
+}
+function order(){
+ alert('Order placed successfully ✅');
+}
+function showLogin(){
+ document.getElementById('loginBox').classList.toggle('hidden');
+}
+function login(){
+ alert('Login Successful ✅');
+}
+</script>
+
+</body>
+</html>
